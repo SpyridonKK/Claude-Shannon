@@ -120,7 +120,7 @@
   <button id="quizBtn" onclick="openQuiz()" style="background: #64748b; padding: 12px 25px; font-size: 1.1rem; margin-left: 15px; cursor: not-allowed;" disabled>🔒 Quiz erst nach allen Folien</button>
   <button onclick="openAiModal()" style="background: #00ff41; padding: 12px 25px; font-size: 1.1rem; margin-left: 15px; cursor: pointer; border: none; border-radius: 5px; font-weight: bold; color: #0f172a; box-shadow: 0 0 10px rgba(0,255,65,0.5);">🤖 Shannon AI</button>
   <button onclick="openUpdatesModal()" style="position: absolute; bottom: 20px; left: 20px; background: #38bdf8; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; color: #0f172a; box-shadow: 0 0 10px rgba(56,189,248,0.5);">UPDATES</button>
-  <div style="position: absolute; bottom: 20px; right: 20px; color: #38bdf8; font-weight: bold; font-size: 0.9rem; text-shadow: 0 0 5px rgba(56,189,248,0.5);">v.1.2</div>
+  <div style="position: absolute; bottom: 20px; right: 20px; color: #38bdf8; font-weight: bold; font-size: 0.9rem; text-shadow: 0 0 5px rgba(56,189,248,0.5);">v.1.3</div>
   <button onclick="openGame()" style="position: absolute; top: 20px; left: 50%; transform: translateX(-50%); background: #00ff41; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; color: #0f172a; box-shadow: 0 0 10px rgba(0,255,65,0.5);">Bit-Flieger</button>
   <select onchange="showSlide(this.value)" style="position: absolute; top: 20px; left: 20px; background: #38bdf8; border: none; padding: 10px; border-radius: 5px; cursor: pointer; font-weight: bold; color: #0f172a;">
     <option value="0">Start</option>
@@ -151,19 +151,19 @@
 
 <div id="aiModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:1000; align-items:center; justify-content:center;">
   <div style="background:#000; border:2px solid #00ff41; padding:2.5rem; border-radius:1rem; width:90%; max-width:700px; max-height:85vh; overflow-y:auto; box-shadow:0 0 20px rgba(0,255,65,0.3); color:#f8fafc;">
-    <h2 style="color:#38bdf8; margin-top:0;">🤖 Shannon AI Assistent</h2>
-    <p style="font-size:0.9rem; color:#aaa;">Stelle Fragen zu Claude Shannon basierend auf den Präsentationsfolien.</p>
+    <h2 id="aiModalTitle" style="color:#38bdf8; margin-top:0;">🤖 Shannon AI Assistent</h2>
+    <p id="aiModalDesc" style="font-size:0.9rem; color:#aaa;">Stelle Fragen zu Claude Shannon basierend auf den Präsentationsfolien.</p>
     <div id="aiChatHistory" style="background:#111; border:1px solid #333; padding:15px; height:250px; overflow-y:auto; margin-bottom:15px; border-radius:5px; display:flex; flex-direction:column; gap:10px;">
-      <div style="background:#1e293b; padding:10px; border-radius:5px; max-width:80%;">Hallo! Ich bin deine Shannon AI. Frag mich etwas über Claude Shannon!</div>
+      <div id="aiWelcomeMsg" style="background:#1e293b; padding:10px; border-radius:5px; max-width:80%;">Hallo! Ich bin deine Shannon AI. Frag mich etwas über Claude Shannon!</div>
     </div>
     <div style="display:flex; gap:10px; margin-bottom:15px;">
-      <button onclick="resetAiChat()" style="background:#64748b; color:#fff; border:none; padding:8px 15px; border-radius:5px; font-weight:bold; cursor:pointer;">Chat neu starten</button>
+      <button id="aiResetBtn" onclick="resetAiChat()" style="background:#64748b; color:#fff; border:none; padding:8px 15px; border-radius:5px; font-weight:bold; cursor:pointer;">Chat neu starten</button>
     </div>
     <div style="display:flex; gap:10px;">
       <input type="text" id="aiInput" placeholder="Stelle eine Frage..." onkeydown="if(event.key==='Enter')askAi()" style="flex:1; padding:10px; background:#111; border:1px solid #00ff41; color:#fff; border-radius:5px;">
-      <button onclick="askAi()" style="background:#38bdf8; color:#0f172a; border:none; padding:10px 20px; border-radius:5px; font-weight:bold; cursor:pointer;">Fragen</button>
+      <button id="aiAskBtn" onclick="askAi()" style="background:#38bdf8; color:#0f172a; border:none; padding:10px 20px; border-radius:5px; font-weight:bold; cursor:pointer;">Fragen</button>
     </div>
-    <button onclick="closeAiModal()" style="margin-top:20px; background:#ef4444; color:#fff; border:none; padding:10px 20px; border-radius:5px; cursor:pointer;">Schließen</button>
+    <button id="aiCloseBtn" onclick="closeAiModal()" style="margin-top:20px; background:#ef4444; color:#fff; border:none; padding:10px 20px; border-radius:5px; cursor:pointer;">Schließen</button>
   </div>
 </div>
 
@@ -183,7 +183,11 @@
     <h2 style="color:#38bdf8; margin-top:0;">🚀 Projekt-Updates</h2>
     <p style="font-size:0.9rem; color:#aaa;">Hier siehst du, was neu in der Präsentation ist:</p>
     <div style="background:#111; border:1px solid #333; padding:15px; min-height:150px; max-height:300px; overflow-y:auto; margin-bottom:15px; border-radius:5px;">
-      <p style="text-align:center; font-weight:bold; color:#38bdf8; margin-bottom:15px;">v.1.2</p>
+      <p style="text-align:center; font-weight:bold; color:#38bdf8; margin-bottom:5px;">v.1.3</p>
+      <ul style="margin:0 0 15px 0; padding-left:20px; line-height:1.6;">
+        <li>Bugs gefixt</li>
+      </ul>
+      <p style="text-align:center; font-weight:bold; color:#38bdf8; margin-bottom:5px;">v.1.2</p>
       <ul style="margin:0; padding-left:20px; line-height:1.6;">
         <li>Shannon AI wurde hinzugefügt</li>
         <li>UPDATE Button hinzugefügt</li>
@@ -209,6 +213,23 @@
 
   function changeLang(lang) {
     currentLang = lang;
+    
+    const aiTexts = {
+      de: ["🤖 Shannon AI Assistent", "Stelle Fragen zu Claude Shannon basierend auf den Präsentationsfolien.", "Hallo! Ich bin deine Shannon AI. Frag mich etwas über Claude Shannon!", "Chat neu starten", "Stelle eine Frage...", "Fragen", "Schließen"],
+      en: ["🤖 Shannon AI Assistant", "Ask questions about Claude Shannon based on the presentation slides.", "Hello! I am your Shannon AI. Ask me something about Claude Shannon!", "Restart chat", "Ask a question...", "Ask", "Close"],
+      zh: ["🤖 香农 AI 助手", "根据演示文稿幻灯片提出关于克劳德·香农的问题。", "你好！我是你的香农 AI。问我一些关于克劳德·香农的问题吧！", "重新开始聊天", "提问...", "提问", "关闭"],
+      el: ["🤖 Βοηθός Shannon AI", "Κάντε ερωτήσεις σχετικά με τον Κλοντ Σάνον με βάση τις διαφάνειες.", "Γεια σας! Είμαι το Shannon AI σας. Ρωτήστε με κάτι για τον Κλοντ Σάνον!", "Επανεκκίνηση συνομιλίας", "Κάντε μια ερώτηση...", "Ερώτηση", "Κλείσιμο"],
+      ko: ["🤖 섀넌 AI 어시스턴트", "프레젠테이션 슬라이드를 바탕으로 클로드 섀넌에 대해 질문해 보세요.", "안녕하세요! 저는 섀넌 AI입니다. 클로드 섀넌에 대해 무엇이든 물어보세요!", "채팅 다시 시작", "질문하기...", "질문", "닫기"]
+    };
+    const at = aiTexts[lang] || aiTexts['de'];
+    document.getElementById('aiModalTitle').innerText = at[0];
+    document.getElementById('aiModalDesc').innerText = at[1];
+    document.getElementById('aiWelcomeMsg').innerText = at[2];
+    document.getElementById('aiResetBtn').innerText = at[3];
+    document.getElementById('aiInput').placeholder = at[4];
+    document.getElementById('aiAskBtn').innerText = at[5];
+    document.getElementById('aiCloseBtn').innerText = at[6];
+
     const navTexts = {
       de: ["← Zurück", "Weiter →", ["Start", "Lebensdaten", "Beiträge", "Grundlagen", "Auswirkungen", "Schluss", "Fotos", "Credits"], "🧠 Quiz starten", "🔒 Quiz erst nach allen Folien"],
       en: ["← Back", "Next →", ["Start", "Biography", "Key Contributions", "Foundations", "Impact", "Conclusion", "Photos", "Credits"], "🧠 Start Quiz", "🔒 Quiz available after all slides"],
@@ -476,7 +497,15 @@
 
   function resetAiChat() {
     const history = document.getElementById('aiChatHistory');
-    history.innerHTML = `<div style="background:#1e293b; padding:10px; border-radius:5px; max-width:80%;">Hallo! Ich bin deine Shannon AI. Frag mich etwas über Claude Shannon!</div>`;
+    const welcomeTexts = {
+      de: "Hallo! Ich bin deine Shannon AI. Frag mich etwas über Claude Shannon!",
+      en: "Hello! I am your Shannon AI. Ask me something about Claude Shannon!",
+      zh: "你好！我是你的香农 AI。问我一些关于克劳德·香农的问题吧！",
+      el: "Γεια σας! Είμαι το Shannon AI σας. Ρωτήστε με κάτι για τον Κλοντ Σάνον!",
+      ko: "안녕하세요! 저는 섀넌 AI입니다. 클로드 섀넌에 대해 무엇이든 물어보세요!"
+    };
+    let welcome = welcomeTexts[currentLang] || welcomeTexts['de'];
+    history.innerHTML = `<div style="background:#1e293b; padding:10px; border-radius:5px; max-width:80%;">${welcome}</div>`;
   }
 
   function closeAiModal() {
@@ -492,33 +521,91 @@
     history.innerHTML += `<div style="background:#0369a1; padding:10px; border-radius:5px; max-width:80%; align-self:flex-end;">${q}</div>`;
     input.value = '';
 
-    const slideTexts = [];
-    for (let i = 0; i < slides.length; i++) {
-      slideTexts.push(slides[i].innerText);
-    }
-    const fullText = slideTexts.join(' ').toLowerCase();
+    const answers = {
+      de: {
+        default: "Dazu finde ich keine Informationen in den Präsentationsfolien.",
+        born: "Claude Shannon wurde am 30. April 1916 geboren und starb am 24. Februar 2001.",
+        death: "Er starb 2001 in Medford, Massachusetts. Seine letzten Lebensjahre waren durch Alzheimer geprägt.",
+        career: "Er war Mathematiker und Elektroingenieur. Er machte einen doppelten Bachelor in Michigan, sowie Master (1937) und Promotion (1940) am MIT. Ab 1941 forschte er in den Bell Laboratories und war ab 1958 Professor am MIT.",
+        contrib: "Seine wichtigsten Beiträge umfassen digitale Schaltkreise (Boolesche Logik) 1937, Militärforschung im 2. Weltkrieg, die Informationstheorie (1948), das Abtasttheorem, Kryptographie und Finanzmathematik.",
+        entropy: "Shannon definierte Information erstmals als messbare Größe in Bits. Mit dem Konzept der Entropie (aus der Thermodynamik) maß er die Unvorhersehbarkeit oder Überraschung einer Nachricht.",
+        impact: "Seine Theorien sind die Grundlage für das Internet, WLAN, Mobilfunk (4G/5G), Kompressionsverfahren (JPEG, MP3, MP4) sowie Fehlerkorrektur in SSDs und Blu-rays.",
+        who: "Claude Elwood Shannon (1916–2001) war ein US-amerikanischer Mathematiker und Elektroingenieur und gilt als der Vater der Informationstheorie.",
+        author: "Die Präsentation wurde von Spyro aus der Klasse 9a im Jahr 2026 erstellt.",
+        photos: "Es gibt auf Folie 6 eine Galerie mit historischen Fotos und Impressionen von Claude Shannon."
+      },
+      en: {
+        default: "I couldn't find any information about that in the presentation slides.",
+        born: "Claude Shannon was born on April 30, 1916, and died on February 24, 2001.",
+        death: "He died in 2001 in Medford, Massachusetts. His final years were affected by Alzheimer's.",
+        career: "He was a mathematician and electrical engineer. He earned a double bachelor's at Michigan, and his Master's (1937) and PhD (1940) at MIT. From 1941 he researched at Bell Laboratories and became a professor at MIT in 1958.",
+        contrib: "His key contributions include digital circuits (Boolean logic) in 1937, WWII military research, information theory (1948), the sampling theorem, cryptography, and financial mathematics.",
+        entropy: "Shannon defined information as a measurable quantity in bits. Using entropy (from thermodynamics), he measured the unpredictability or surprise of a message.",
+        impact: "His theories are the foundation for the internet, Wi-Fi, mobile communication (4G/5G), compression methods (JPEG, MP3, MP4), and error correction in SSDs and Blu-rays.",
+        who: "Claude Elwood Shannon (1916–2001) was an American mathematician and electrical engineer, considered the father of information theory.",
+        author: "The presentation was created by Spyro from class 9a in 2026.",
+        photos: "Slide 6 features a gallery with historical photos and impressions of Claude Shannon."
+      },
+      zh: {
+        default: "我在演示文稿中找不到相关信息。",
+        born: "克劳德·香农于 1916 年 4 月 30 日出生，于 2001 年 2 月 24 日逝世。",
+        death: "他于 2001 年在马萨诸塞州梅德福逝世。他的晚年受到阿尔茨海默病的困扰。",
+        career: "他是一位数学家和电气工程师。他在密歇根大学获得双学士学位，并在麻省理工学院获得硕士（1937）和博士（1940）学位。自 1941 年起他在贝尔实验室从事研究，1958 年起担任麻省理工学院教授。",
+        contrib: "他的主要贡献包括 1937 年的数字电路（布尔逻辑）、二战军事研究、信息论（1948）、采样定理、密码学和金融数学。",
+        entropy: "香农首次将信息定义为以比特为单位的可测量量。通过熵的概念（来自热力学），他衡量了消息的不确定性或惊喜程度。",
+        impact: "他的理论是互联网、无线网络、移动通信（4G/5G）、压缩方法（JPEG、MP3、MP4）以及 SSD 和蓝光光盘纠错的基础。",
+        who: "克劳德·香农（1916–2001）是一位美国数学家和电气工程师，被誉为信息论之父。",
+        author: "本演示文稿由 9a 班的 Spyro 于 2026 年制作。",
+        photos: "幻灯片 6 包含克劳德·香农的历史照片和印象画廊。"
+      },
+      el: {
+        default: "Δεν βρίσκω πληροφορίες σχετικά με αυτό στις διαφάνειες.",
+        born: "Ο Κλοντ Σάνον γεννήθηκε στις 30 Απριλίου 1916 και πέθανε στις 24 Φεβρουαρίου 2001.",
+        death: "Πέθανε το 2001 στο Μέντφορντ της Μασαχουσέτης. Τα τελευταία του χρόνια σημαδεύτηκαν από Αλτσχάιμερ.",
+        career: "Ήταν μαθηματικός και ηλεκτρολόγος μηχανικός. Πήρε διπλό πτυχίο στο Μίσιγκαν, καθώς και μεταπτυχιακό (1937) και διδακτορικό (1940) στο MIT. Από το 1941 εργάστηκε στα Bell Laboratories και από το 1958 έγινε καθηγητής στο MIT.",
+        contrib: "Η συνεισφορά του περιλαμβάνει ψηφιακά κυκλώματα (1937), στρατιωτική έρευνα στον Β' Παγκόσμιο Πόλεμο, τη θεωρία πληροφοριών (1948), το θεώρημα δειγματοληψίας, την κρυπτογραφία και τα χρηματοοικονομικά μαθηματικά.",
+        entropy: "Ο Σάνον όρισε την πληροφορία ως μετρήσιμη ποσότητα σε bits. Με την έννοια της εντροπίας, μέτρησε την αβεβαιότητα ή την έκπληξη ενός μηνύματος.",
+        impact: "Οι θεωρίες του αποτελούν τη βάση για το διαδίκτυο, το Wi-Fi, την κινητή τηλεφωνία (4G/5G), τη συμπίεση (JPEG, MP3, MP4) και τη διόρθωση σφαλμάτων σε SSD.",
+        who: "Ο Κλοντ Σάνον (1916–2001) ήταν Αμερικανός μαθηματικός και ηλεκτρολόγος μηχανικός, γνωστός ως ο πατέρας της θεωρίας πληροφοριών.",
+        author: "Η παρουσίαση δημιουργήθηκε από τον Spyro από το τμήμα 9a το 2026.",
+        photos: "Στη διαφάνεια 6 υπάρχει συλλογή με ιστορικές φωτογραφίες του Κλοντ Σάνον."
+      },
+      ko: {
+        default: "프레젠테이션 슬라이드에서 관련 정보를 찾을 수 없습니다.",
+        born: "클로드 섀넌은 1그는 1916년 4월 30일에 태어나 2001년 2월 24일에 사망했습니다.",
+        death: "그는 2001년 매사추세츠주 메드퍼드에서 사망했습니다. 말년에는 알츠하이머를 앓았습니다.",
+        career: "그는 수학자이자 전기 공학자였습니다. 미시간 대학에서 학사를 받고 MIT에서 석사(1937)와 박사(1940)를 취득했습니다. 1941년부터 벨 연구소에서 연구했으며 1958년부터 MIT 교수로 재직했습니다.",
+        contrib: "주요 업적으로는 1937년 디지털 회로(불 대수), 제2차 세계 대전 군사 연구, 정보 이론(1948), 표본화 정리, 암호학, 금융 수학이 있습니다.",
+        entropy: "섀넌은 정보를 비트 단위로 측정 가능한 크기로 처음 정의했습니다. 엔트로피 개념을 사용하여 메시지의 불확실성을 측정했습니다.",
+        impact: "그의 이론은 인터넷, 와이파이, 이동통신(4G/5G), 압축 기술(JPEG, MP3, MP4) 및 SSD 오류 수정을 위한 기반입니다.",
+        who: "클로드 섀넌(1916–2001)은 미국의 수학자이자 전기 공학자로 정보 이론의 아버지로 불립니다.",
+        author: "이 프레젠테이션은 2026년 9a반 Spyro가 제작했습니다.",
+        photos: "6번 슬라이드에서 클로드 섀넌의 역사적 사진들을 볼 수 있습니다."
+      }
+    };
 
-    let answer = "Dazu finde ich keine Informationen in den Präsentationsfolien.";
+    const langSet = answers[currentLang] || answers['de'];
+    let answer = langSet.default;
     const qLower = q.toLowerCase();
 
-    if (qLower.includes('geboren') || qLower.includes('geburtsdatum') || qLower.includes('alt') || qLower.includes('wann')) {
-      answer = "Claude Shannon wurde am 30. April 1916 geboren und starb am 24. Februar 2001.";
-    } else if (qLower.includes('gestorben') || qLower.includes('tod') || qLower.includes('krankheit') || qLower.includes('alzheimer')) {
-      answer = "Er starb 2001 in Medford, Massachusetts. Seine letzten Lebensjahre waren durch Alzheimer geprägt.";
-    } else if (qLower.includes('beruf') || qLower.includes('werdegang') || qLower.includes('studium') || qLower.includes('universität') || qLower.includes('mit')) {
-      answer = "Er war Mathematiker und Elektroingenieur. Er machte einen doppelten Bachelor in Michigan, sowie Master (1937) und Promotion (1940) am MIT. Ab 1941 forschte er in den Bell Laboratories und war ab 1958 Professor am MIT.";
-    } else if (qLower.includes('beiträge') || qLower.includes('erfindungen') || qLower.includes('gemacht') || qLower.includes('1937') || qLower.includes('1948') || qLower.includes('schaltkreise')) {
-      answer = "Seine wichtigsten Beiträge umfassen digitale Schaltkreise (Boolesche Logik) 1937, Militärforschung im 2. Weltkrieg, die Informationstheorie (1948), das Abtasttheorem, Kryptographie und Finanzmathematik.";
-    } else if (qLower.includes('entropie') || qLower.includes('information') || qLower.includes('bit') || qLower.includes('messbar')) {
-      answer = "Shannon definierte Information erstmals als messbare Größe in Bits. Mit dem Konzept der Entropie (aus der Thermodynamik) maß er die Unvorhersehbarkeit oder Überraschung einer Nachricht.";
-    } else if (qLower.includes('auswirkungen') || qLower.includes('heute') || qLower.includes('internet') || qLower.includes('mp3') || qLower.includes('jpeg') || qLower.includes('technik')) {
-      answer = "Seine Theorien sind die Grundlage für das Internet, WLAN, Mobilfunk (4G/5G), Kompressionsverfahren (JPEG, MP3, MP4) sowie Fehlerkorrektur in SSDs und Blu-rays.";
-    } else if (qLower.includes('wer') || qLower.includes('claude shannon') || qLower.includes('informationstheorie')) {
-      answer = "Claude Elwood Shannon (1916–2001) war ein US-amerikanischer Mathematiker und Elektroingenieur und gilt als der Vater der Informationstheorie.";
-    } else if (qLower.includes('spyro') || qLower.includes('erstellt') || qLower.includes('klasse')) {
-      answer = "Die Präsentation wurde von Spyro aus der Klasse 9a im Jahr 2026 erstellt.";
-    } else if (qLower.includes('foto') || qLower.includes('bild')) {
-      answer = "Es gibt auf Folie 6 eine Galerie mit historischen Fotos und Impressionen von Claude Shannon.";
+    if (qLower.includes('geboren') || qLower.includes('geburtsdatum') || qLower.includes('alt') || qLower.includes('wann') || qLower.includes('born') || qLower.includes('出生') || qLower.includes('γέννηση')) {
+      answer = langSet.born;
+    } else if (qLower.includes('gestorben') || qLower.includes('tod') || qLower.includes('krankheit') || qLower.includes('alzheimer') || qLower.includes('died') || qLower.includes('逝世') || qLower.includes('θάνατος')) {
+      answer = langSet.death;
+    } else if (qLower.includes('beruf') || qLower.includes('werdegang') || qLower.includes('studium') || qLower.includes('universität') || qLower.includes('mit') || qLower.includes('career') || qLower.includes('大学') || qLower.includes('πανεπιστήμιο')) {
+      answer = langSet.career;
+    } else if (qLower.includes('beiträge') || qLower.includes('erfindungen') || qLower.includes('gemacht') || qLower.includes('1937') || qLower.includes('1948') || qLower.includes('schaltkreise') || qLower.includes('contributions') || qLower.includes('贡献') || qLower.includes('συνεισφορά')) {
+      answer = langSet.contrib;
+    } else if (qLower.includes('entropie') || qLower.includes('information') || qLower.includes('bit') || qLower.includes('messbar') || qLower.includes('entropy') || qLower.includes('熵') || qLower.includes('εντροπία')) {
+      answer = langSet.entropy;
+    } else if (qLower.includes('auswirkungen') || qLower.includes('heute') || qLower.includes('internet') || qLower.includes('mp3') || qLower.includes('jpeg') || qLower.includes('technik') || qLower.includes('impact') || qLower.includes('影响') || qLower.includes('αντίκτυπος')) {
+      answer = langSet.impact;
+    } else if (qLower.includes('wer') || qLower.includes('claude shannon') || qLower.includes('informationstheorie') || qLower.includes('father') || qLower.includes('父') || qLower.includes('πατέρας')) {
+      answer = langSet.who;
+    } else if (qLower.includes('spyro') || qLower.includes('erstellt') || qLower.includes('klasse') || qLower.includes('created') || qLower.includes('制作') || qLower.includes('δημιουργήθηκε')) {
+      answer = langSet.author;
+    } else if (qLower.includes('foto') || qLower.includes('bild') || qLower.includes('photos') || qLower.includes('照片') || qLower.includes('φωτογραφίες')) {
+      answer = langSet.photos;
     }
 
     setTimeout(() => {
